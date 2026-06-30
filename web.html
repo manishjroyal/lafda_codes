@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Development Projects — Lafda Code</title>
+  <meta name="description" content="Browse Web Development projects with full HTML, CSS & JavaScript source code. From beginner to advanced.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<!-- ── Category Hero ──────────────────────────────────────── -->
+<section class="cat-hero">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Web Development</span>
+    </nav>
+    <div class="cat-hero-icon">🌐</div>
+    <h1>Web Dev <span class="gradient-text">Projects</span></h1>
+    <p>Pure HTML, CSS & JavaScript projects. Every project shows all three files in separate code tabs.</p>
+  </div>
+</section>
+
+<!-- ── Tech Pills ─────────────────────────────────────────── -->
+<div style="border-bottom:1px solid var(--border);padding:18px 0;">
+  <div class="container" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    <span style="color:var(--text-muted);font-size:.85rem;margin-right:4px;">Tech stack:</span>
+    <span class="badge badge-lang">HTML</span>
+    <span class="badge badge-lang">CSS</span>
+    <span class="badge badge-lang">JavaScript</span>
+    <span class="badge badge-tag">localStorage</span>
+    <span class="badge badge-tag">Canvas API</span>
+    <span class="badge badge-tag">Fetch API</span>
+    <span class="badge badge-tag">REST APIs</span>
+  </div>
+</div>
+
+<!-- ── Projects ───────────────────────────────────────────── -->
+<section class="section" style="padding-top:48px;">
+  <div class="container">
+
+    <div class="diff-tabs">
+      <button class="diff-tab active" data-diff="all">All Projects</button>
+      <button class="diff-tab" data-diff="Beginner">🟢 Beginner</button>
+      <button class="diff-tab" data-diff="Intermediate">🟡 Intermediate</button>
+      <button class="diff-tab" data-diff="Advanced">🔴 Advanced</button>
+    </div>
+
+    <!-- Beginner -->
+    <div class="diff-section" id="section-beginner">
+      <h3>🟢 Beginner <span class="badge badge-beginner">Starter</span></h3>
+      <p class="diff-count" id="count-beginner"></p>
+      <div class="projects-grid" id="grid-beginner"></div>
+    </div>
+
+    <!-- Intermediate -->
+    <div class="diff-section" id="section-intermediate">
+      <h3>🟡 Intermediate <span class="badge badge-intermediate">Growing</span></h3>
+      <p class="diff-count" id="count-intermediate"></p>
+      <div class="projects-grid" id="grid-intermediate"></div>
+    </div>
+
+    <!-- Advanced -->
+    <div class="diff-section" id="section-advanced">
+      <h3>🔴 Advanced <span class="badge badge-advanced">Pro</span></h3>
+      <p class="diff-count" id="count-advanced"></p>
+      <div class="projects-grid" id="grid-advanced"></div>
+    </div>
+
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const projects = DB.web;
+
+    function renderAll(filterDiff = 'all') {
+      ['Beginner', 'Intermediate', 'Advanced'].forEach(diff => {
+        const key = diff.toLowerCase();
+        const section = document.getElementById(`section-${key}`);
+        const grid    = document.getElementById(`grid-${key}`);
+        const count   = document.getElementById(`count-${key}`);
+
+        const list = (filterDiff === 'all' || filterDiff === diff)
+          ? projects.filter(p => p.difficulty === diff)
+          : [];
+
+        section.style.display = (filterDiff !== 'all' && filterDiff !== diff) ? 'none' : '';
+        count.textContent = `${list.length} project${list.length !== 1 ? 's' : ''}`;
+        renderProjectGrid(`grid-${key}`, list);
+      });
+    }
+
+    renderAll();
+
+    document.querySelectorAll('.diff-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.diff-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderAll(btn.dataset.diff);
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Projects — Lafda Code</title>
+  <meta name="description" content="Search all Lafda Code projects by name, technology, difficulty, or language.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Search</span>
+    </nav>
+    <h1 style="font-size:2.2rem;margin-bottom:8px;">Search <span class="gradient-text">Projects</span></h1>
+    <p style="color:var(--text-muted);">Find exactly what you want to build.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="search-layout">
+
+    <!-- ── Sidebar Filters ──────────────────────────────── -->
+    <aside>
+      <div class="filter-panel">
+        <h3>Filters</h3>
+
+        <div class="filter-group">
+          <label class="group-label">Difficulty</label>
+          <label class="filter-option">
+            <input type="checkbox" value="Beginner" class="f-diff"> Beginner
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" value="Intermediate" class="f-diff"> Intermediate
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" value="Advanced" class="f-diff"> Advanced
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <label class="group-label">Category</label>
+          <label class="filter-option">
+            <input type="checkbox" value="python" class="f-cat"> 🐍 Python
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" value="web" class="f-cat"> 🌐 Web Dev
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <label class="group-label">Technology</label>
+          <div id="techFilters"></div>
+        </div>
+
+        <button class="filter-clear" id="clearFilters">Clear All Filters</button>
+      </div>
+    </aside>
+
+    <!-- ── Results ──────────────────────────────────────── -->
+    <main>
+      <div class="search-input-wrap">
+        <span class="search-icon-abs">⌕</span>
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Search by name, tech, difficulty..."
+          autofocus
+        >
+      </div>
+
+      <p class="search-results-count" id="resultsCount"></p>
+      <div class="projects-grid" id="resultsGrid"></div>
+    </main>
+
+  </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const all = getAllProjects();
+
+    // ── Build dynamic tech filter list ──────────────────
+    const allTags = [...new Set(all.flatMap(p => p.tags || []))].sort();
+    const techContainer = document.getElementById('techFilters');
+    techContainer.innerHTML = allTags.map(tag => `
+      <label class="filter-option">
+        <input type="checkbox" value="${tag}" class="f-tech"> ${tag}
+      </label>
+    `).join('');
+
+    // ── Filter & search logic ────────────────────────────
+    function getFilters() {
+      return {
+        query:  document.getElementById('searchInput').value.trim().toLowerCase(),
+        diffs:  [...document.querySelectorAll('.f-diff:checked')].map(c => c.value),
+        cats:   [...document.querySelectorAll('.f-cat:checked')].map(c => c.value),
+        techs:  [...document.querySelectorAll('.f-tech:checked')].map(c => c.value),
+      };
+    }
+
+    function applyFilters() {
+      const { query, diffs, cats, techs } = getFilters();
+
+      const results = all.filter(p => {
+        // Text search: name + tags + difficulty + category
+        const searchable = [
+          p.title, p.description, p.difficulty, p.category,
+          ...(p.tags || [])
+        ].join(' ').toLowerCase();
+
+        if (query && !searchable.includes(query)) return false;
+        if (diffs.length && !diffs.includes(p.difficulty)) return false;
+        if (cats.length  && !cats.includes(p.category))   return false;
+        if (techs.length && !techs.some(t => (p.tags || []).includes(t))) return false;
+
+        return true;
+      });
+
+      const count = document.getElementById('resultsCount');
+      count.textContent = query || diffs.length || cats.length || techs.length
+        ? `${results.length} result${results.length !== 1 ? 's' : ''} found`
+        : `${all.length} total projects`;
+
+      if (!results.length) {
+        document.getElementById('resultsGrid').innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <div class="empty-icon">🔍</div>
+            <h3>No projects found</h3>
+            <p>Try a different search term or clear the filters.</p>
+          </div>`;
+        return;
+      }
+
+      renderProjectGrid('resultsGrid', results);
+    }
+
+    // ── Wire up events ───────────────────────────────────
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.querySelectorAll('.f-diff, .f-cat, .f-tech').forEach(cb => {
+      cb.addEventListener('change', applyFilters);
+    });
+
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.f-diff, .f-cat, .f-tech').forEach(cb => cb.checked = false);
+      applyFilters();
+    });
+
+    // ── Pre-fill from URL e.g. search.html?q=calculator ──
+    const urlQ = new URLSearchParams(window.location.search).get('q');
+    if (urlQ) {
+      document.getElementById('searchInput').value = urlQ;
+    }
+
+    // Initial render
+    applyFilters();
+  });
+</script>
+</body>
+</html>

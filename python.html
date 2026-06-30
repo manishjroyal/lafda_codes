@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Projects — Lafda Code</title>
+  <meta name="description" content="Browse Python projects from Beginner to Advanced. Real source code, tutorials, and downloads.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<!-- ── Category Hero ──────────────────────────────────────── -->
+<section class="cat-hero">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Python</span>
+    </nav>
+    <div class="cat-hero-icon"><img src="q1.png" width="100"></div>
+    <h1>Python <span class="gradient-text">Projects</span></h1>
+    <p>From beginner scripts to advanced bots and automation tools. All with full source code.</p>
+  </div>
+</section>
+
+<!-- ── Filters ────────────────────────────────────────────── -->
+<section class="section" style="padding-top:48px;">
+  <div class="container">
+
+    <!-- Quick filter tabs -->
+    <div class="diff-tabs">
+      <button class="diff-tab active" data-diff="all">All Projects</button>
+      <button class="diff-tab" data-diff="Beginner">🟢 Beginner</button>
+      <button class="diff-tab" data-diff="Intermediate">🟡 Intermediate</button>
+      <button class="diff-tab" data-diff="Advanced">🔴 Advanced</button>
+    </div>
+
+    <!-- Beginner Section -->
+    <div class="diff-section" id="section-beginner">
+      <h3>🟢 Beginner <span class="badge badge-beginner">Starter</span></h3>
+      <p class="diff-count" id="count-beginner"></p>
+      <div class="projects-grid" id="grid-beginner"></div>
+    </div>
+
+    <!-- Intermediate Section -->
+    <div class="diff-section" id="section-intermediate">
+      <h3>🟡 Intermediate <span class="badge badge-intermediate">Growing</span></h3>
+      <p class="diff-count" id="count-intermediate"></p>
+      <div class="projects-grid" id="grid-intermediate"></div>
+    </div>
+
+    <!-- Advanced Section -->
+    <div class="diff-section" id="section-advanced">
+      <h3>🔴 Advanced <span class="badge badge-advanced">Pro</span></h3>
+      <p class="diff-count" id="count-advanced"></p>
+      <div class="projects-grid" id="grid-advanced"></div>
+    </div>
+
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const projects = DB.python;
+
+    function renderAll(filterDiff = 'all') {
+      ['Beginner', 'Intermediate', 'Advanced'].forEach(diff => {
+        const key = diff.toLowerCase();
+        const section = document.getElementById(`section-${key}`);
+        const grid = document.getElementById(`grid-${key}`);
+        const count = document.getElementById(`count-${key}`);
+
+        const filtered = filterDiff === 'all' || filterDiff === diff
+          ? projects.filter(p => p.difficulty === diff)
+          : [];
+
+        // Show/hide section
+        section.style.display = (filterDiff !== 'all' && filterDiff !== diff) ? 'none' : '';
+
+        count.textContent = `${filtered.length} project${filtered.length !== 1 ? 's' : ''}`;
+        renderProjectGrid(`grid-${key}`, filtered);
+      });
+    }
+
+    renderAll();
+
+    // Filter tabs
+    document.querySelectorAll('.diff-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.diff-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderAll(btn.dataset.diff);
+      });
+    });
+  });
+</script>
+</body>
+</html>

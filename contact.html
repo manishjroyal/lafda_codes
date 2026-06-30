@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Lafda Code</title>
+  <meta name="description" content="Get in touch with Lafda Code — for collaborations, suggestions, or just to say hi.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Contact</span>
+    </nav>
+    <h1 style="font-size:2.2rem;margin-bottom:8px;">Get in <span class="gradient-text">Touch</span></h1>
+    <p style="color:var(--text-muted);">Have a suggestion, collab idea, or just want to say hi? Reach out.</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:48px;">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- ── Contact Form ───────────────────────────────── -->
+      <div class="contact-form-wrap">
+        <h2>Send a Message</h2>
+
+        <!--
+          ✏️ EMAILJS SETUP (optional):
+          1. Go to emailjs.com and create a free account.
+          2. Create a service and email template.
+          3. Replace YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, YOUR_PUBLIC_KEY below.
+          4. Uncomment the EmailJS script tag.
+          Everything else works automatically.
+        -->
+        <!-- <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script> -->
+
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="fromName">Your Name</label>
+            <input
+              type="text"
+              id="fromName"
+              name="from_name"
+              class="form-control"
+              placeholder="Ravi Sharma"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="fromEmail">Email Address</label>
+            <input
+              type="email"
+              id="fromEmail"
+              name="from_email"
+              class="form-control"
+              placeholder="ravi@example.com"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              class="form-control"
+              placeholder="Project suggestion, collab, feedback..."
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              class="form-control"
+              placeholder="What's on your mind?"
+              rows="5"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;justify-content:center;margin-top:4px;">
+            Send Message ✉
+          </button>
+
+          <p id="formStatus" style="margin-top:14px;text-align:center;font-size:.875rem;min-height:20px;"></p>
+        </form>
+      </div>
+
+      <!-- ── Contact Info ───────────────────────────────── -->
+      <div class="contact-info">
+        <h2>Other Ways to Reach</h2>
+
+        <div class="contact-link-item">
+          <div class="contact-link-icon">📧</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">
+              <a href="mailto:lafda.code@gmail.com" id="emailLink">lafda.code@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-link-item">
+          <div class="contact-link-icon">⬡</div>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-val">
+              <a href="#" target="_blank" id="githubLink">@lafda_code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-link-item">
+          <div class="contact-link-icon">▶</div>
+          <div>
+            <div class="contact-link-label">YouTube</div>
+            <div class="contact-link-val">
+              <a href="#" target="_blank" id="youtubeLink">@lafda_code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-link-item">
+          <div class="contact-link-icon">📸</div>
+          <div>
+            <div class="contact-link-label">Instagram</div>
+            <div class="contact-link-val">
+              <a href="#" target="_blank" id="instaLink">@lafda_code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Response time note -->
+        <div style="margin-top:28px;padding:18px;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:12px;">
+          <p style="font-size:.875rem;color:var(--text-muted);line-height:1.7;">
+            💬 <strong style="color:var(--text);">Response time:</strong> Usually within 24–48 hours. For faster replies, DM on Instagram.
+          </p>
+        </div>
+
+        <!-- FAQ quick -->
+        <div style="margin-top:28px;">
+          <h3 style="font-size:1rem;margin-bottom:16px;">Common questions</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <details style="border:1px solid var(--border);border-radius:10px;padding:14px;">
+              <summary style="cursor:pointer;font-size:.9rem;font-weight:600;list-style:none;">Can I request a project?</summary>
+              <p style="margin-top:10px;color:var(--text-muted);font-size:.875rem;line-height:1.7;">Yes! Send a message with the project idea, difficulty level you want, and what you're trying to learn. Popular requests get built first.</p>
+            </details>
+            <details style="border:1px solid var(--border);border-radius:10px;padding:14px;">
+              <summary style="cursor:pointer;font-size:.9rem;font-weight:600;list-style:none;">Is everything free?</summary>
+              <p style="margin-top:10px;color:var(--text-muted);font-size:.875rem;line-height:1.7;">Yes — all projects, source code, and tutorials are 100% free. Always.</p>
+            </details>
+            <details style="border:1px solid var(--border);border-radius:10px;padding:14px;">
+              <summary style="cursor:pointer;font-size:.9rem;font-weight:600;list-style:none;">Can I collaborate?</summary>
+              <p style="margin-top:10px;color:var(--text-muted);font-size:.875rem;line-height:1.7;">Open to collabs on YouTube tutorials, open-source contributions, and educational content. Reach out with your idea.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // ── Populate links from DB ──────────────────────────
+    const s = DB.site;
+    document.getElementById('emailLink').href    = `mailto:${s.email}`;
+    document.getElementById('emailLink').textContent = s.email;
+    document.getElementById('githubLink').href   = s.github;
+    document.getElementById('youtubeLink').href  = s.youtube;
+    document.getElementById('instaLink').href    = s.instagram;
+
+    // ── Form handling ───────────────────────────────────
+    const form      = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const status    = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name    = document.getElementById('fromName').value.trim();
+      const email   = document.getElementById('fromEmail').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        status.textContent = '⚠ Please fill in all required fields.';
+        status.style.color = 'var(--red)';
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = '⚠ Please enter a valid email address.';
+        status.style.color = 'var(--red)';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      status.textContent = '';
+
+      // ── EmailJS send (uncomment + configure to activate) ──
+      // try {
+      //   emailjs.init("YOUR_PUBLIC_KEY");
+      //   await emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", form);
+      //   showSuccess();
+      // } catch (err) {
+      //   showError();
+      // }
+
+      // ── Fallback: open mailto ───────────────────────────
+      const subject  = document.getElementById('subject').value.trim() || 'Message from Lafda Code site';
+      const body     = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      const mailto   = `mailto:${s.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(mailto);
+
+      showSuccess();
+    });
+
+    function showSuccess() {
+      status.textContent = '✓ Message sent! Thanks for reaching out.';
+      status.style.color = 'var(--green)';
+      submitBtn.textContent = '✓ Sent!';
+      submitBtn.disabled = false;
+      showToast('Message sent successfully!', 'success');
+      setTimeout(() => {
+        form.reset();
+        submitBtn.textContent = 'Send Message ✉';
+        status.textContent = '';
+      }, 4000);
+    }
+
+    function showError() {
+      status.textContent = '✕ Something went wrong. Try emailing directly.';
+      status.style.color = 'var(--red)';
+      submitBtn.textContent = 'Send Message ✉';
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

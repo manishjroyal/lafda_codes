@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lafda Code — Learn Programming by Building Real Projects</title>
+  <meta name="description" content="Browse hundreds of real programming projects in Python and Web Development. Learn by building.">
+  <meta property="og:title" content="Lafda Code">
+  <meta property="og:description" content="Learn Programming by Building Real Projects.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬛</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar injected by main.js -->
+<div id="navbar"></div>
+
+<!-- ── Hero ─────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span>🔥</span> Real Projects. Real Skills.
+    </div>
+    <h1 class="hero-title">
+      <span class="gradient-text">Lafda Code</span>
+    </h1>
+    <p class="hero-sub">
+      Learn Programming by Building Real Projects. No tutorials without code — every lesson ships something.
+    </p>
+    <div class="hero-btns">
+      <a href="python.html" class="btn btn-primary">Explore Projects →</a>
+      <a href="https://youtube.com/@lafda_code" target="_blank" rel="noopener" class="btn btn-outline">▶ Visit YouTube</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Skill Levels</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Free</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Categories ────────────────────────────────────────── -->
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="section-header">
+      <h2>Browse by Category</h2>
+      <p>Two tracks, three difficulty levels each. Pick your path.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;">
+
+      <a href="python.html" style="text-decoration:none;">
+        <div class="project-card" style="padding:0;overflow:visible;">
+          <div style="padding:32px;display:flex;align-items:flex-start;gap:20px;">
+            <div style="width:56px;height:56px;background:rgba(245,158,11,0.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;"><img src="q1.png" alt=""></div>
+            <div>
+              <h3 style="font-size:1.3rem;margin-bottom:8px;">Python</h3>
+              <p style="color:var(--text-muted);font-size:.9rem;line-height:1.6;">CLI tools, automation, bots, scrapers, data projects and more. From beginner to advanced.</p>
+              <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+                <span class="badge badge-beginner">Beginner</span>
+                <span class="badge badge-intermediate">Intermediate</span>
+                <span class="badge badge-advanced">Advanced</span>
+              </div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding:16px 32px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:var(--text-muted);font-size:.85rem;" id="pythonCount">Loading...</span>
+            <span style="color:var(--accent2);font-size:.9rem;font-weight:600;">Explore Python →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="coming_soon.html" style="text-decoration:none;">
+        <div class="project-card" style="padding:0;overflow:visible;">
+          <div style="padding:32px;display:flex;align-items:flex-start;gap:20px;">
+            <div style="width:56px;height:56px;background:rgba(59,130,246,0.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">🌐</div>
+            <div>
+              <h3 style="font-size:1.3rem;margin-bottom:8px;">Web Development</h3>
+              <p style="color:var(--text-muted);font-size:.9rem;line-height:1.6;">HTML, CSS & JavaScript projects with full source code — tabs for each file.</p>
+              <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+                <span class="badge badge-beginner">Beginner</span>
+                <span class="badge badge-intermediate">Intermediate</span>
+                <span class="badge badge-advanced">Advanced</span>
+              </div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding:16px 32px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:var(--text-muted);font-size:.85rem;" id="webCount">Loading...</span>
+            <span style="color:var(--accent2);font-size:.9rem;font-weight:600;">Coming_soon →</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Recent / Featured Projects ────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+      <div>
+        <h2>Featured Projects</h2>
+        <p>Hand-picked projects to get you started.</p>
+      </div>
+      <a href="search.html" class="btn btn-outline btn-sm">View All →</a>
+    </div>
+    <div class="projects-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ── How it works ───────────────────────────────────────── -->
+<section class="section" style="background:rgba(255,255,255,0.01);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header" style="text-align:center;">
+      <h2>How Lafda Code Works</h2>
+      <p>No confusion, no fluff — just build.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;max-width:900px;margin:0 auto;">
+      <div style="text-align:center;padding:32px 20px;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🔍</div>
+        <h3 style="font-size:1.05rem;margin-bottom:8px;">Pick a Project</h3>
+        <p style="color:var(--text-muted);font-size:.875rem;line-height:1.6;">Browse by category and difficulty. Find something that matches your level.</p>
+      </div>
+      <div style="text-align:center;padding:32px 20px;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">📖</div>
+        <h3 style="font-size:1.05rem;margin-bottom:8px;">Read the Guide</h3>
+        <p style="color:var(--text-muted);font-size:.875rem;line-height:1.6;">Every project has a detailed description, required skills, and estimated time.</p>
+      </div>
+      <div style="text-align:center;padding:32px 20px;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">💻</div>
+        <h3 style="font-size:1.05rem;margin-bottom:8px;">View the Code</h3>
+        <p style="color:var(--text-muted);font-size:.875rem;line-height:1.6;">Full source code with syntax highlighting, copy button, and line numbers.</p>
+      </div>
+      <div style="text-align:center;padding:32px 20px;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🚀</div>
+        <h3 style="font-size:1.05rem;margin-bottom:8px;">Build & Share</h3>
+        <p style="color:var(--text-muted);font-size:.875rem;line-height:1.6;">Download, tweak, and make it your own. Watch the tutorial for deep dives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────── -->
+<section class="section" style="text-align:center;">
+  <div class="container">
+    <div style="max-width:560px;margin:0 auto;">
+      <h2 style="font-size:2.2rem;margin-bottom:16px;">Ready to Build Something?</h2>
+      <p style="color:var(--text-muted);font-size:1.05rem;margin-bottom:36px;">Explore all projects across Python and Web Development.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="python.html" class="btn btn-primary">🐍 Python Projects</a>
+        <a href="web.html" class="btn btn-outline">🌐 Web Projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer injected by main.js -->
+<div id="footer"></div>
+
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // ── Homepage specific logic ──────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    const all = getAllProjects();
+    const py = DB.python;
+    const web = DB.web;
+
+    // Stats counter animation
+    const total = all.length;
+    const statEl = document.getElementById('statTotal');
+    let count = 0;
+    const timer = setInterval(() => {
+      count++;
+      statEl.textContent = count;
+      if (count >= total) clearInterval(timer);
+    }, 80);
+
+    // Category counts
+    document.getElementById('pythonCount').textContent = `${py.length} project${py.length !== 1 ? 's' : ''}`;
+    document.getElementById('webCount').textContent = `${web.length} project${web.length !== 1 ? 's' : ''}`;
+
+    // Featured: first 2 from each category
+    const featured = [...py.slice(0, 2), ...web.slice(0, 2)];
+    renderProjectGrid('featuredGrid', featured);
+
+    // Fix card links on homepage (no ../ prefix needed)
+    document.querySelectorAll('#featuredGrid .project-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const slug = card.getAttribute('onclick')?.match(/slug=([^']+)/)?.[1];
+        if (slug) window.location.href = `project.html?slug=${slug}`;
+      });
+      card.setAttribute('onclick', card.getAttribute('onclick')?.replace('../', ''));
+    });
+
+    document.querySelectorAll('#featuredGrid .card-banner img').forEach(img => {
+      img.src = img.src.replace('../assets/', 'assets/');
+    });
+
+    document.querySelectorAll('#featuredGrid a[href]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (href?.startsWith('../')) a.href = href.replace('../', '');
+    });
+  });
+</script>
+</body>
+</html>
